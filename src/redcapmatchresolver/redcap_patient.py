@@ -190,6 +190,17 @@ class REDCapPatient:
     def __repr__(self) -> str:  # pragma: no cover
         return self.__df.to_markdown()
 
+    def rename(self, old_col_name: str, new_col_name: str) -> None:
+        """Renames the patient's dictionary column name.
+
+        Parameters
+        ----------
+        old_col_name: str
+        new_col_name: str
+        """
+        rename_map: dict = {old_col_name: new_col_name}
+        self.__df.rename(columns=rename_map, inplace=True)
+
     def same_as(self, other_patient: REDCapPatient) -> bool:
         """Tests to see if two REDCapPatient objects
            match in every field EXCEPT appointments.
