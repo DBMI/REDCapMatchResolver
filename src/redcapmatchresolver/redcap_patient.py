@@ -187,6 +187,19 @@ class REDCapPatient:
         ]
         return patient_identifying_fields, appointment_fields
 
+    def keep_only_these_columns(self, columns_to_keep: list[str]) -> None:
+        """Reduces the internal DataFrame to just the desired columns.
+
+        Parameters
+        ----------
+        columns_to_keep: list[str]
+        """
+        existing_columns: list[str] = self.__df.columns.tolist()
+
+        for column in existing_columns:
+            if column not in columns_to_keep:
+                self.__df.drop(column, axis=1, inplace=True)
+
     def __repr__(self) -> str:  # pragma: no cover
         return self.__df.to_markdown()
 
