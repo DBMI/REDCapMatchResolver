@@ -374,3 +374,29 @@ def test_patient_same_as(
 
     #   Comparison with something that's NOT a REDCapPatient object.
     assert not patient_obj_1.same_as("not a patient")
+
+
+def test_rename(patient_record_1, clinics) -> None:
+    patient_obj = REDCapPatient(df=patient_record_1, clinics=clinics)
+    assert isinstance(patient_obj, REDCapPatient)
+
+    #   Ask for clinic, date, time.
+    street_address: str = patient_obj.value("street_address_1")
+    assert (
+        isinstance(street_address, str)
+        and street_address == "1600 Pennsylvania Ave. NW"
+    )
+
+    office_street_address: str = patient_obj.value("office_street_address_1")
+    assert not isinstance(office_street_address, str)
+
+    patient_obj.rename(
+        old_col_name="street_address_1", new_col_name="office_street_address_1"
+    )
+    office_street_address: str = patient_obj.value("office_street_address_1")
+    assert (
+        isinstance(office_street_address, str)
+        and office_street_address == "1600 Pennsylvania Ave. NW"
+    )
+    street_address = patient_obj.value("street_address_1")
+    assert not isinstance(street_address, str)
