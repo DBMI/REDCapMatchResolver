@@ -138,6 +138,23 @@ def test_appointment_instantiation(appointment_df, clinics):
     assert isinstance(priority, int) and priority == 14
 
 
+def test_pare_columns(patient_record_1, clinics) -> None:
+    patient_obj = REDCapPatient(df=patient_record_1, clinics=clinics)
+    assert isinstance(patient_obj, REDCapPatient)
+
+    value: str = patient_obj.value("appointment_clinic")
+    assert isinstance(value, str) and value == "UPC DRAW STATION"
+
+    patient_obj.keep_only_these_columns(["first_name", "last_name", "street_address_1"])
+    assert isinstance(patient_obj, REDCapPatient)
+
+    value = patient_obj.value("first_name")
+    assert isinstance(value, str) and value == "George"
+
+    value = patient_obj.value("appointment_clinic")
+    assert not isinstance(value, str)
+
+
 def test_patient_appointments(
     patient_record_1_no_appt,
     patient_record_1,
@@ -380,7 +397,6 @@ def test_rename(patient_record_1, clinics) -> None:
     patient_obj = REDCapPatient(df=patient_record_1, clinics=clinics)
     assert isinstance(patient_obj, REDCapPatient)
 
-    #   Ask for clinic, date, time.
     street_address: str = patient_obj.value("street_address_1")
     assert (
         isinstance(street_address, str)
